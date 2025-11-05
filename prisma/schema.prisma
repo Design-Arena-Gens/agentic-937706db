@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model VideoJob {
+  id              String   @id @default(cuid())
+  prompt          String
+  status          JobStatus @default(PENDING)
+  videoUrl        String?   @map("video_url")
+  driveFileId     String?   @map("drive_file_id")
+  instagramPostId String?   @map("instagram_post_id")
+  scheduledFor    DateTime  @map("scheduled_for")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  error           String?
+}
+
+enum JobStatus {
+  PENDING
+  GENERATING
+  UPLOADING
+  SCHEDULED
+  POSTED
+  FAILED
+}
